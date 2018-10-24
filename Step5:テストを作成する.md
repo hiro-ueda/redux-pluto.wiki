@@ -103,8 +103,7 @@ Redux 配下には \__test__ フォルダが 「src/shared/redux/\__test__」、
 +test("hello: getComments success", async () => {
 +  // リクエスト成功時のテスト
 +  const store = createStore({ cookie: {} });
-+  assert.deepEqual(store.getState().page.hello, INITIAL_STATE); // 初期状態であることを
-確認
++  assert.deepEqual(store.getState().page.hello, INITIAL_STATE); // 初期状態であることを確認
 +  await store.dispatch(getComments());
 +  // getComments を dispatch
 +  assert.deepEqual(store.getState().page.hello, {
@@ -192,8 +191,7 @@ Redux 配下には \__test__ フォルダが 「src/shared/redux/\__test__」、
 ```diff
 +import assert from "power-assert";
 +import Immutable from "seamless-immutable";
-+import reducer, { changeVisibility } from "../hello"; // reducer と テストした
-い関数（changeVisibility） をインポート
++import reducer, { changeVisibility } from "../hello"; // reducer と テストしたい関数（changeVisibility） をインポート
 +
 +test("State: changeVisibility", done => {
 +  const changeVisibilityAction = changeVisibility("test");
