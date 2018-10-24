@@ -90,8 +90,7 @@ Redux 配下には \_\_test__ フォルダが 「src/shared/redux/\_\_test__」�
 +const comments = [{ id: "0001", text: "hello" }]; // API からの レスポンスデータ
 +
 +Fetchr.registerService({
-+  // reducer の中では Fetcher を利用して api 呼び出しを行っているため、Fetcher の登録を
-行う
++  // reducer の中では Fetcher を利用して api 呼び出しを行っているため、Fetcher の登録を行う
 +  name: "hello",
 +  read(req, resource, params, config, cb) {
 +    return needFailure
