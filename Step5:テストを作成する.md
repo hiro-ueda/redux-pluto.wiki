@@ -6,10 +6,10 @@ redux-pluto ではテストに [jest](https://github.com/facebook/jest) を利�
 # Serviceテスト
 ## テストファイルの作成
 Service のテストでは、API 呼び出しが想定通りに行われているのかをテストします。  
-テストファイルは src/server/services/__test__ 配下に作成していきます。  
+テストファイルは src/server/services/\_\_test__ 配下に作成していきます。  
 
 ### service メソッドのテスト作成
-**src/server/services/\__test__/Hello.read.test.js**
+**src/server/services/\_\_test__/Hello.read.test.js**
 ```diff
 +import assert from "power-assert";
 +import configs from "../../configs";
@@ -26,7 +26,7 @@ Service のテストでは、API 呼び出しが想定通りに行われてい�
 +  });
 +});
 ```
-**src/server/services/\__test__/Hello.create.test.js**
+**src/server/services/\_\_test__/Hello.create.test.js**
 ```diff
 +import assert from "power-assert";
 +import configs from "../../configs";
@@ -65,7 +65,7 @@ Tests:        70 passed, 70 total
 # Reducerテスト
 ## テストファイルの作成
 Reducer のテストでは、dispatch された Action によって想定通りに state が更新されているのかをテストします。  
-Redux 配下には \__test__ フォルダが 「src/shared/redux/\__test__」、「src/shared/redux/modules/\__test__」 の2種類あります。
+Redux 配下には \_\_test__ フォルダが 「src/shared/redux/\_\_test__」、「src/shared/redux/modules/\_\_test__」 の2種類あります。
 前者には middleware などの利用が必要な redux 全体が絡むテスト、後者には module 内の reducer だけで完結するテストを書いていきます。
 
 テストの中で module 内の INITIAL_STATE を利用したいので、まず初めに INITIAL_STATE を export しましょう。  
@@ -76,9 +76,9 @@ Redux 配下には \__test__ フォルダが 「src/shared/redux/\__test__」、
 +export const INITIAL_STATE = {
 ```
 
-次に src/shared/redux/\__test__ 配下にテストを作成していきましょう。
+次に src/shared/redux/\_\_test__ 配下にテストを作成していきましょう。
 
-**src/shared/redux/\__tests__/hello.getComments.test.js**
+**src/shared/redux/\_\_tests__/hello.getComments.test.js**
 ```diff
 +import Fetchr from "fetchr"; // Fetcher の インポート
 +import assert from "power-assert";
@@ -134,7 +134,7 @@ Redux 配下には \__test__ フォルダが 「src/shared/redux/\__test__」、
 +});
 ```
 
-**src/shared/redux/\__tests__/hello.postComment.test.js**
+**src/shared/redux/\_\_tests__/hello.postComment.test.js**
 ```diff
 +import Fetchr from "fetchr";
 +import assert from "power-assert";
@@ -186,7 +186,7 @@ Redux 配下には \__test__ フォルダが 「src/shared/redux/\__test__」、
 +});
 ```
 
-次に、src/shared/redux/modules/\__test__ 配下に module に閉じたテストを作成していきます。
+次に、src/shared/redux/modules/\_\_test__ 配下に module に閉じたテストを作成していきます。
 
 ```diff
 +import assert from "power-assert";
