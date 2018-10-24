@@ -1,4 +1,4 @@
-redux-proto では入力フォームの制御やバリデーションに [redux-form](https://github.com/erikras/redux-form) を使用してます。  
+redux-pluto では入力フォームの制御やバリデーションに [redux-form](https://github.com/erikras/redux-form) を使用してます。  
 [redux-form](https://github.com/erikras/redux-form) を使用して入力フォームを作成し、入力した値をAPIに送信してみましょう。
 
 # モックAPIの準備
@@ -163,7 +163,7 @@ reducer の準備が整ったので、次は画面上で値を入力するフォ
 ```
 
 ### 動作確認
-store を見ると、form:hello としてフォームが追加されており、  
+store を見ると、form.hello としてフォームが追加されており、  
 テキストフィールドに入力することでその値が store に反映されている事がわかります。  
 
 ![](https://github.com/hiro-ueda/redux-pluto/wiki/images/step4_confirm_devtool.png)  
@@ -171,7 +171,7 @@ store を見ると、form:hello としてフォームが追加されており、
 
 ## submit処理を追加する
 ### form を追加する
-Redux Form から値を取得するために、<form> を追加し、入力値を handleSubmit で処理するように変更します。  
+Redux Form から値を取得するために、form タグ を追加し、入力値を handleSubmit で処理するように変更します。  
   
 Container component  
 reduxForm 内に handleSubmit が発火した際に form の値を Store に dispatch するonSubmit(values, dispatch)関数を定義します。  
@@ -186,7 +186,7 @@ reduxForm 内に handleSubmit が発火した際に form の値を Store に dis
 +  getComments,
 +  postComment, // postComment をインポート
 +} from "../../../redux/modules/hello";
-^^^
+~~~
 
    reduxForm({
      form: "hello",
